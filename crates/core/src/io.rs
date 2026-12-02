@@ -202,10 +202,11 @@ pub fn remove_unfinished_writes() {
 
 fn remove_unfinished(which: impl Fn(&Path) -> bool) {
     unfinished().guard().retain(|tmp| {
-        if which(tmp) {
+        let remove = which(tmp);
+        if remove {
             let _ = std::fs::remove_file(tmp);
         }
-        !which(tmp)
+        !remove
     });
 }
 
