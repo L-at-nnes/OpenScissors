@@ -198,7 +198,7 @@ fn parse_max_size(value: Option<String>, format: Format) -> Result<u64, String> 
         .parse::<u64>()
         .ok()
         .filter(|&n| n > 0)
-        .map(|n| n * unit)
+        .and_then(|n| n.checked_mul(unit))
         .ok_or_else(|| format!("--max-size must be a size such as 500k or 2m, not '{v}'"))
 }
 
@@ -563,6 +563,7 @@ mod tests {
         assert_eq!(parse_max_size(None, Format::Png), Ok(0));
         assert!(parse_max_size(Some("500k".into()), Format::Png).is_err(), "PNG has no quality");
         assert!(parse_max_size(Some("big".into()), Format::Avif).is_err());
+        assert!(parse_max_size(Some("18446744073709551615m".into()), Format::Jpeg).is_err(), "no overflow");
         assert!(parse_jobs(Some("0".into())).is_err() && parse_jobs(Some("many".into())).is_err());
         for bad in ["0", "-1", "70000", "high"] {
             assert!(parse_dpi(Some(bad.into())).is_err(), "{bad}");
