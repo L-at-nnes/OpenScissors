@@ -280,6 +280,7 @@ fn run(args: Vec<String>) -> Result<(), String> {
             Ok(())
         }
         Some("models") if args.get(1).map(String::as_str) == Some("download") => {
+            check_options(rest, &[], &[])?;
             let id = args.get(2).ok_or("model id expected")?;
             let spec = registry.get(id).ok_or_else(|| format!("unknown model '{id}'"))?;
             if !spec.verified() {
@@ -298,6 +299,7 @@ fn run(args: Vec<String>) -> Result<(), String> {
             Ok(())
         }
         Some("models") if args.get(1).map(String::as_str) == Some("verify") => {
+            check_options(rest, &[], &[])?;
             let id = args.get(2).ok_or("model id expected")?;
             let spec = registry.get(id).ok_or_else(|| format!("unknown model '{id}'"))?;
             let bad = registry.verify(&spec, &AtomicBool::new(false)).map_err(|e| e.to_string())?;
