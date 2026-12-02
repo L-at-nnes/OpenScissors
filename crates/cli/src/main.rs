@@ -109,6 +109,7 @@ fn models_json(registry: &ModelRegistry) -> String {
             let ready = registry.state(s) == ModelState::Ready;
             v["ready"] = ready.into();
             v["verified"] = s.verified().into();
+            v["total_size"] = s.total_size().into();
             if ready {
                 v["path"] = registry.model_path(s).display().to_string().into();
             }
@@ -362,7 +363,7 @@ fn run(args: Vec<String>) -> Result<(), String> {
             for s in registry.available() {
                 let state = if registry.state(&s) == ModelState::Ready { "ready" } else { "not downloaded" };
                 let unverified = if s.verified() { "" } else { "  (not verified)" };
-                println!("{:<18} {:<16} {:>6} MB  {}  {}{unverified}", s.id, state, s.size_bytes / 1_000_000, s.license, s.name);
+                println!("{:<18} {:<16} {:>6} MB  {}  {}{unverified}", s.id, state, s.total_size() / 1_000_000, s.license, s.name);
             }
             Ok(())
         }
@@ -531,6 +532,8 @@ mod tests {
         let verified = |id: &str| list.iter().find(|m| m["id"] == id).map(|m| m["verified"].clone());
         assert_eq!(verified("birefnet-lite"), Some(true.into()));
         assert_eq!(verified("u2netp"), Some(false.into()), "a model without a pinned checksum says so");
+        let sam = list.iter().find(|m| m["id"] == "sam2-tiny").expect("sam2-tiny is in the catalogue");
+        assert_eq!(sam["total_size"], 155_610_424, "the size to download, not that of the main file alone");
     }
 
     #[test]
