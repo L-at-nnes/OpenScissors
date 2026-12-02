@@ -1,12 +1,12 @@
 {
-    "version": "2.0.3",
+    "version": "2.0.4",
     "description": "Offline background remover: AI cut-out, brush corrections, backgrounds, batch and command line.",
     "homepage": "https://github.com/L-at-nnes/OpenScissors",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/L-at-nnes/OpenScissors/releases/download/v2.0.3/OpenScissors-2.0.3-portable-win-x64.zip",
-            "hash": "990dde974bb34fda94298373020742a1e220d7d9ca9a14b6cef77b0ce0c52349"
+            "url": "https://github.com/L-at-nnes/OpenScissors/releases/download/v2.0.4/OpenScissors-2.0.4-portable-win-x64.zip",
+            "hash": "aca745f3ad71712d06e14828e9c22fe3c49cd6db5603f0bc47d7980b24582790"
         }
     },
     "extract_dir": "OpenScissors",

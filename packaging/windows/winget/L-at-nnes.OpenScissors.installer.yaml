@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 # The portable zip of the release: nothing to install, winget unpacks it and adds the two commands.
 PackageIdentifier: L-at-nnes.OpenScissors
-PackageVersion: 2.0.3
+PackageVersion: 2.0.4
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -11,7 +11,7 @@ NestedInstallerFiles:
     PortableCommandAlias: openscissors-cli
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/L-at-nnes/OpenScissors/releases/download/v2.0.3/OpenScissors-2.0.3-portable-win-x64.zip
-    InstallerSha256: 990dde974bb34fda94298373020742a1e220d7d9ca9a14b6cef77b0ce0c52349
+    InstallerUrl: https://github.com/L-at-nnes/OpenScissors/releases/download/v2.0.4/OpenScissors-2.0.4-portable-win-x64.zip
+    InstallerSha256: aca745f3ad71712d06e14828e9c22fe3c49cd6db5603f0bc47d7980b24582790
 ManifestType: installer
 ManifestVersion: 1.6.0
